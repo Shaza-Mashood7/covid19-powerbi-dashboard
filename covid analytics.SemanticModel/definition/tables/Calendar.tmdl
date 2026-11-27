@@ -1,0 +1,78 @@
+table Calendar
+	lineageTag: 82797866-f8cc-4e60-85fc-af22d30ecc6e
+	dataCategory: Time
+
+	measure 'monthly cases vs deaths' = CALCULATE(SUM(DailyStats[NewCases]),(DailyStats[NewDeaths]))
+		formatString: 0
+		lineageTag: a47bd0ff-4a76-454d-ac81-517d95a8b84e
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: cdf87a42-e155-49f7-9da5-0b98d1791f7b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: 25068e1c-4dbe-4474-8de8-1db9a0f9366b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month No'
+		formatString: 0
+		lineageTag: 9c927463-af55-4fed-b8ec-d9b3de85ae82
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month No]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		lineageTag: 9cde3904-a79b-4342-b4f1-85fb9dcd1133
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: 'Month No'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Year'
+		lineageTag: 226dff49-6e4c-4e53-939b-f006454d2197
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Year]
+		sortByColumn: 'Year Month Sort'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Year Month Sort'
+		formatString: 0
+		lineageTag: 8c85cd31-4052-466f-8087-deee1138b782
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Month Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendar = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS (
+				    CALENDAR ( MIN ( DailyStats[Date] ), MAX ( DailyStats[Date] ) ),
+				    "Year", YEAR ( [Date] ),
+				    "Month No", MONTH ( [Date] ),
+				    "Month", FORMAT ( [Date], "MMM" ),
+				    "Month Year", FORMAT ( [Date], "MMM YYYY" ),
+				    "Year Month Sort", YEAR ( [Date] ) * 100 + MONTH ( [Date] )
+				)
+
+	annotation PBI_Id = 728e413ee4c04807a3560756b554bd49
+

@@ -1,0 +1,80 @@
+table 'MEASURE Table'
+	lineageTag: 6aa56302-3898-4499-a753-a5f200e3d6ea
+
+	measure 'ACTIVE CASES' =
+			
+			CALCULATE (
+			    SUM ( DailyStats[TotalCases] )
+			        - SUM ( DailyStats[TotalDeaths] )
+			        - SUM ( DailyStats[TotalRecoveries] ),
+			    LASTDATE ( 'Calendar'[Date] )
+			)
+		formatString: 0
+		lineageTag: 3d0cc925-56b1-4395-a70e-e9807a1af825
+
+	measure 'CASE FATALITY RATE %' =
+			
+			DIVIDE ( SUM ( DailyStats[NewDeaths] ), SUM ( DailyStats[NewCases] ) )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: ead4bb76-2e8a-46ac-b607-38211deefc05
+
+	measure 'RECOVERY RATE %' =
+			
+			DIVIDE ( SUM ( DailyStats[NewRecoveries] ), SUM ( DailyStats[NewCases] ) )
+		formatString: 0%;-0%;0%
+		lineageTag: 966a9e14-7705-407d-8ee9-1e6e496a0451
+
+	measure 'TOTAL CASES' = SUM(DailyStats[NewCases])
+		formatString: 0
+		lineageTag: ccf0ca93-4c1f-4972-8d7c-47fd329ba5bf
+
+	measure 'TOTAL DEATHS' = SUM(DailyStats[NewDeaths])
+		formatString: 0
+		lineageTag: 56607a04-0af0-4e63-9a77-dd8a0c39d2a5
+
+	measure 'TOTAL RECOVERIES' = SUM(DailyStats[NewRecoveries])
+		formatString: 0
+		lineageTag: 14a666f6-aa51-447e-8718-a8dae826f09c
+
+	measure '7D Avg Cases' =
+			
+			AVERAGEX (
+			    DATESINPERIOD ( 'Calendar'[Date], MAX ( 'Calendar'[Date] ), -7, DAY ),
+			    [Total Cases]
+			)
+		lineageTag: 5daf0143-9bcc-4d79-b124-65ad48107f9c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'share of total cases %' = CALCULATE([TOTAL CASES],ALLSELECTED(Countries))
+		formatString: 0
+		lineageTag: 634dbae6-e75b-4fe5-970a-c7feac054f02
+
+	measure population = SUM(Countries[Population])
+		formatString: 0
+		lineageTag: 27ee2a0b-7254-4cf6-b580-11acceb85db0
+
+	measure 'CASES PER 100K' = DIVIDE([TOTAL CASES],[population])* 100000
+		lineageTag: ba6671ae-f25a-4f84-9c96-bae7cf6f7198
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Column1
+		dataType: string
+		lineageTag: 263852b2-31a5-4cb8-b0ff-c36677176e3f
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'MEASURE Table' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

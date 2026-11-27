@@ -1,0 +1,8 @@
+relationship AutoDetected_7aeae0ca-6c41-45fb-9128-2ff86df84202
+	fromColumn: DailyStats.CountryCode
+	toColumn: Countries.CountryCode
+
+relationship 21c6ba11-8a5a-4ea3-074a-2e7b58f8234d
+	fromColumn: DailyStats.Date
+	toColumn: Calendar.Date
+

@@ -1,0 +1,23 @@
+# Power BI local cache and user settings
+.pbi/
+**/.pbi/
+localSettings.json
+cache.abf
+
+# Power BI temp and backup files
+*.pbix.bak
+*.pbit.bak
+~$*
+*.tmp
+
+# Excel temp files
+~$*.xlsx
+.~lock.*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# VS Code
+.vscode/

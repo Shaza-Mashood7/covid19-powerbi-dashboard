@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "covid analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4a17eb68-f5c4-4434-aa9e-b5e18f08b739"
+  }
+}

@@ -1,0 +1,89 @@
+table DailyStats
+	lineageTag: c5df565b-5286-476d-92e3-09a45088c2fe
+
+	column Date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 6826e090-a638-4c79-9f79-d0cc2ae0bd67
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryCode
+		dataType: string
+		lineageTag: b9cc7fe3-fe0e-429f-82f1-000d103af4b8
+		summarizeBy: none
+		sourceColumn: CountryCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column NewCases
+		dataType: int64
+		formatString: 0
+		lineageTag: 6129ef79-7c04-4933-a051-98dcc8db79ba
+		summarizeBy: sum
+		sourceColumn: NewCases
+
+		annotation SummarizationSetBy = Automatic
+
+	column NewDeaths
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c76157b-f41f-4cb2-952f-10e306be5132
+		summarizeBy: sum
+		sourceColumn: NewDeaths
+
+		annotation SummarizationSetBy = Automatic
+
+	column NewRecoveries
+		dataType: int64
+		formatString: 0
+		lineageTag: 477e6541-a351-48df-94ac-6bb65250315d
+		summarizeBy: sum
+		sourceColumn: NewRecoveries
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalCases
+		dataType: int64
+		formatString: 0
+		lineageTag: a7b8798a-5c72-4dd4-a7aa-6a1333f1fda3
+		summarizeBy: sum
+		sourceColumn: TotalCases
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalDeaths
+		dataType: int64
+		formatString: 0
+		lineageTag: e665ef50-802c-4d0c-80ca-48b815587a58
+		summarizeBy: sum
+		sourceColumn: TotalDeaths
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalRecoveries
+		dataType: int64
+		formatString: 0
+		lineageTag: e7af21ee-10a1-4e1d-82d9-93da17570736
+		summarizeBy: sum
+		sourceColumn: TotalRecoveries
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DailyStats = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\USER\Downloads\COVID19_Insights_Analysis_Dataset (2).xlsx"), null, true),
+				    DailyStats_Sheet = Source{[Item="DailyStats",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(DailyStats_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Date", type datetime}, {"CountryCode", type text}, {"NewCases", Int64.Type}, {"NewDeaths", Int64.Type}, {"NewRecoveries", Int64.Type}, {"TotalCases", Int64.Type}, {"TotalDeaths", Int64.Type}, {"TotalRecoveries", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "covid analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2dc11965-ce8f-4d14-87a9-4bd3ee27bceb"
+  }
+}
