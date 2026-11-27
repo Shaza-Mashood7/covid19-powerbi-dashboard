@@ -4,7 +4,7 @@ An interactive Power BI dashboard that analyses COVID-19 cases, deaths and recov
 
 ## Dashboard Preview
 
-![Executive Overview](IMAGES/Overview.png)
+![Executive Overview](IMAGES/Covid-Analytics.png)
 
 ## Project Overview
 
