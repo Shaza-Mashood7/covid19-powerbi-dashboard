@@ -3,8 +3,7 @@
 An interactive Power BI dashboard that analyses COVID-19 cases, deaths and recoveries across 10 countries from January 2020 to December 2021. It is built with Power Query for data preparation and DAX for the measures.
 
 ## Dashboard Preview
-
-IMAGES/Covid Analytics.png
+![Executive Overview](IMAGES/Covid%20Analytics.png)
 
 ## Project Overview
 
